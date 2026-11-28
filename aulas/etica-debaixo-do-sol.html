@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ética debaixo do sol · Bíblia em Movimento</title>
+<meta name="description" content="Aula de ética a partir de Provérbios, Eclesiastes e Cânticos: como conviver bem aqui na terra sem deixar a chama do propósito apagar.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/player.css">
+<style>
+:root {
+  --noite: #0f0d0b; --noite-2: #1a1612; --noite-3: #241e18; --linha: #3a3128;
+  --pergaminho: #efe4cc; --apagado: #a99a82; --ouro: #d9a441; --ouro-claro: #f2cf7e; --brasa: #e0662f;
+  --f-titulo: 'Cinzel', Georgia, serif; --f-texto: 'EB Garamond', Georgia, serif; --f-ui: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--noite); color: var(--pergaminho); font: 17px/1.6 var(--f-ui); -webkit-font-smoothing: antialiased; }
+a { color: var(--ouro-claro); }
+:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 3px; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--noite) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
+.marca { font: 700 14px var(--f-titulo); letter-spacing: .1em; color: var(--ouro-claro); text-decoration: none; white-space: nowrap; }
+.marca span { font: italic 500 16px var(--f-texto); letter-spacing: 0; color: var(--pergaminho); }
+.topo nav { display: flex; gap: 16px; font-size: 13px; overflow-x: auto; scrollbar-width: none; }
+.topo nav a { color: var(--apagado); text-decoration: none; white-space: nowrap; }
+.topo nav a:hover { color: var(--pergaminho); }
+.lider { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--apagado); cursor: pointer; white-space: nowrap; }
+.lider input { accent-color: var(--ouro); }
+@media (max-width: 760px) { .topo nav { display: none; } }
+
+main { max-width: 860px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 80px; }
+
+/* capa */
+.capa { text-align: center; padding: 72px 0 48px; position: relative; }
+.capa::before { content: ""; position: absolute; inset: -40px -20% auto; height: 420px; z-index: -1;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--ouro) 22%, transparent), transparent 65%); }
+.selo { font: 600 12px var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); }
+h1 { font: 900 clamp(36px, 7vw, 64px)/1.05 var(--f-titulo); margin: 14px 0 10px; letter-spacing: .02em; }
+h1 em { display: block; font: italic 500 .5em var(--f-texto); color: var(--ouro-claro); letter-spacing: 0; margin-top: 8px; }
+.sub { font: 500 21px/1.5 var(--f-texto); color: var(--apagado); max-width: 600px; margin: 0 auto; }
+.fichas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.fichas span { font-size: 13px; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 99px; color: var(--apagado); }
+
+/* vídeo da aula */
+.assistir { position: relative; display: block; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; margin: 32px auto 0; padding: 0; border: 1px solid var(--linha);
+  border-radius: 10px; overflow: hidden; cursor: pointer; background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--brasa) 30%, var(--noite-2)), var(--noite-2) 70%); }
+.assistir img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.assistir:hover img { transform: scale(1.03); }
+.assistir::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent 55%); }
+.assistir .play { position: absolute; left: 50%; top: 45%; translate: -50% -50%; z-index: 1; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ouro); box-shadow: 0 0 40px color-mix(in srgb, var(--ouro) 60%, transparent); transition: scale .2s; }
+.assistir:hover .play { scale: 1.08; }
+.assistir .play svg { width: 30px; height: 30px; fill: var(--noite); margin-left: 4px; }
+.assistir-txt { position: absolute; left: 20px; bottom: 16px; z-index: 1; text-align: left; }
+.assistir-txt b { display: block; font: 700 18px var(--f-titulo); color: var(--pergaminho); }
+.assistir-txt small { color: var(--apagado); font-size: 13px; }
+
+/* seções */
+section { padding: 40px 0; border-top: 1px solid var(--linha); }
+.num { font: 600 12px var(--f-ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ouro); }
+h2 { font: 700 clamp(24px, 4vw, 32px)/1.2 var(--f-titulo); margin: 6px 0 16px; }
+h3 { font: 700 19px var(--f-titulo); margin: 0 0 6px; color: var(--ouro-claro); }
+p { margin: 0 0 14px; }
+.prosa { font: 500 20px/1.6 var(--f-texto); }
+
+blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--ouro); background: var(--noite-2); border-radius: 0 6px 6px 0;
+  font: italic 500 20px/1.5 var(--f-texto); }
+blockquote cite { display: block; margin-top: 6px; font: normal 600 12px var(--f-ui); letter-spacing: .08em; color: var(--ouro); }
+
+.dois { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .dois { grid-template-columns: 1fr; } }
+.caixa { background: var(--noite-2); border: 1px solid var(--linha); border-radius: 8px; padding: 18px; }
+.caixa p:last-child { margin: 0; }
+.caixa .rot { font: 600 11px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--apagado); margin-bottom: 4px; }
+
+/* colunas */
+.colunas { display: grid; gap: 12px; margin-top: 20px; }
+.coluna { background: var(--noite-2); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.coluna summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 16px 18px; }
+.coluna summary::-webkit-details-marker { display: none; }
+.coluna .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 17px var(--f-titulo);
+  color: var(--noite); background: linear-gradient(160deg, var(--ouro-claro), var(--ouro)); }
+.coluna summary strong { font: 700 18px var(--f-titulo); display: block; }
+.coluna summary small { color: var(--apagado); font-size: 14px; }
+.coluna summary .seta { width: 18px; height: 18px; fill: none; stroke: var(--apagado); stroke-width: 2; transition: transform .2s; }
+.coluna[open] summary .seta { transform: rotate(180deg); }
+.coluna .corpo { padding: 0 18px 18px 76px; }
+@media (max-width: 640px) { .coluna .corpo { padding-left: 18px; } }
+.coluna blockquote { font-size: 18px; margin: 10px 0; }
+.pratica { font-size: 15px; color: var(--pergaminho); }
+.pratica b { color: var(--ouro-claro); }
+.pergunta { font-size: 15px; color: var(--apagado); font-style: italic; }
+
+/* notas do líder */
+.nota { display: none; margin: 12px 0; padding: 12px 16px; border: 1px dashed var(--ouro); border-radius: 6px; font-size: 14px; color: var(--ouro-claro); background: color-mix(in srgb, var(--ouro) 7%, transparent); }
+.nota::before { content: "Nota do líder · "; font-weight: 600; }
+body.modo-lider .nota { display: block; }
+
+/* roteiro */
+.roteiro { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+.roteiro td { padding: 10px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.roteiro td:first-child { color: var(--ouro); font-weight: 600; white-space: nowrap; width: 80px; }
+.roteiro td:last-child { color: var(--apagado); text-align: right; white-space: nowrap; }
+
+/* chama */
+.chama-bloco { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-top: 18px; }
+@media (max-width: 640px) { .chama-bloco { grid-template-columns: 1fr; justify-items: center; } }
+.chama { width: 160px; height: 220px; position: relative; }
+.chama svg { width: 100%; height: 100%; overflow: visible; }
+.chama .fogo { transform-origin: 80px 200px; transition: transform .6s cubic-bezier(.3,1.4,.5,1), opacity .6s; animation: tremor 2.4s ease-in-out infinite; }
+@keyframes tremor { 0%,100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+@media (prefers-reduced-motion: reduce) { .chama .fogo { animation: none; } }
+.chama-legenda { text-align: center; font: 600 13px var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); margin-top: 6px; }
+.compromissos { display: grid; gap: 8px; }
+.compromissos label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--linha); border-radius: 6px; cursor: pointer; font-size: 15px; transition: border-color .2s, background .2s; }
+.compromissos label:hover { border-color: var(--ouro); }
+.compromissos input { margin-top: 4px; accent-color: var(--brasa); flex: none; }
+.compromissos label:has(input:checked) { border-color: var(--brasa); background: color-mix(in srgb, var(--brasa) 9%, transparent); }
+.compromissos .ref { color: var(--apagado); font-size: 13px; white-space: nowrap; }
+.zerar { margin-top: 10px; background: none; border: 0; color: var(--apagado); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; }
+
+.jesus { background: linear-gradient(180deg, color-mix(in srgb, var(--ouro) 12%, var(--noite-2)), var(--noite-2)); border: 1px solid color-mix(in srgb, var(--ouro) 40%, var(--linha)); border-radius: 10px; padding: 26px; }
+
+ol.perguntas { padding-left: 22px; }
+ol.perguntas li { margin-bottom: 10px; }
+
+footer { max-width: 860px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 48px; font-size: 13px; color: var(--apagado); border-top: 1px solid var(--linha); }
+
+@media print {
+  .topo, .zerar, .chama { display: none; }
+  body { background: #fff; color: #111; }
+  .coluna .corpo { display: block !important; }
+  blockquote, .caixa, .coluna, .jesus { background: #f6f1e6; color: #111; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="/">BÍBLIA <span>em Movimento</span></a>
+  <nav aria-label="Partes da aula">
+    <a href="#sol">Debaixo do sol</a>
+    <a href="#raiz">A raiz</a>
+    <a href="#colunas">7 colunas</a>
+    <a href="#chama">A chama</a>
+    <a href="#jesus">Onde está Jesus</a>
+    <a href="#grupo">No grupo</a>
+  </nav>
+  <label class="lider"><input type="checkbox" id="modo-lider"> Notas do líder</label>
+</header>
+
+<main>
+
+<div class="capa">
+  <div class="selo">Aula de ética · Livros de Salomão</div>
+  <h1>Ética debaixo do sol<em>conviver bem na terra sem deixar a chama apagar</em></h1>
+  <p class="sub">Provérbios ensina como viver com os outros. Eclesiastes pergunta por que viver. Cânticos lembra que há um fogo que as águas não apagam.</p>
+  <button class="assistir" id="assistir" type="button">
+    <img src="../img/h/ESP-E01-Etica.jpg" alt="" onerror="this.remove()">
+    <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+    <span class="assistir-txt"><b>Assistir à aula em vídeo</b><small>Narrada e animada · 7 min</small></span>
+  </button>
+  <div class="fichas"><span>Provérbios</span><span>Eclesiastes</span><span>Cânticos</span><span>1 Reis 3 e 11</span><span>60 minutos</span><span>Grupos e células</span></div>
+</div>
+
+<!-- 1 -->
+<section id="sol">
+  <div class="num">Parte 1 · Abertura</div>
+  <h2>A vida debaixo do sol</h2>
+  <p class="prosa">Eclesiastes usa uma expressão quase trinta vezes: <b>"debaixo do sol"</b>. É a vida como ela é aqui embaixo: trabalho, vizinhos, família, injustiça, cansaço, alegria, morte. É nesse chão que a ética acontece. Ninguém pratica bondade no abstrato; pratica na fila, na mesa, no grupo do WhatsApp, no trabalho.</p>
+  <blockquote>Vaidade de vaidades, diz o Pregador; vaidade de vaidades, tudo é vaidade. Que proveito tem o homem de todo o seu trabalho, que faz debaixo do sol?<cite>ECLESIASTES 1.2-3</cite></blockquote>
+  <p>A palavra "vaidade" (hebraico <i>hével</i>) quer dizer vapor, sopro. Não é que nada importe; é que nada aqui segura o peso da vida sozinho. Quem tenta viver só "debaixo do sol" acaba sem chão. Quem vive debaixo do sol <i>diante de Deus</i> encontra sentido até nas coisas pequenas.</p>
+
+  <div class="dois">
+    <div class="caixa"><div class="rot">Salomão no começo</div><p>Pediu a Deus "um coração compreensivo para julgar o teu povo, para discernir entre o bem e o mal" (1Rs 3.9). Recebeu sabedoria como ninguém.</p></div>
+    <div class="caixa"><div class="rot">Salomão no fim</div><p>"No tempo da velhice de Salomão, suas mulheres lhe perverteram o coração para seguir outros deuses" (1Rs 11.4). O homem mais sábio deixou a chama esfriar.</p></div>
+  </div>
+  <p>Essa é a tensão da aula inteira: <b>saber o que é certo não basta</b>. A sabedoria de Salomão estava na cabeça; o coração foi se dividindo aos poucos, por alianças, prazeres e concessões. A ética bíblica é conhecimento <i>e</i> fogo guardado.</p>
+  <div class="nota">Comece perguntando: "Quem aqui já soube exatamente o que era certo e mesmo assim não fez?" Deixe 2 ou 3 pessoas responderem. É a porta de entrada para o caso de Salomão.</div>
+</section>
+
+<!-- 2 -->
+<section id="raiz">
+  <div class="num">Parte 2 · O fundamento</div>
+  <h2>A raiz de toda ética</h2>
+  <blockquote>O temor do Senhor é o princípio do saber, mas os loucos desprezam a sabedoria e o ensino.<cite>PROVÉRBIOS 1.7</cite></blockquote>
+  <p class="prosa">Provérbios não começa com regras de comportamento. Começa com uma relação. "Temor do Senhor" não é medo de castigo; é reverência, é viver sabendo que Deus vê, se importa e é o dono da vida. Daí nasce a ética: não trato bem o outro só porque convém, mas porque ele também é obra de Deus e porque eu vivo diante d'Ele.</p>
+  <p>E Eclesiastes, depois de doze capítulos de perguntas, termina no mesmo lugar:</p>
+  <blockquote>De tudo o que se tem ouvido, o fim é: Teme a Deus e guarda os seus mandamentos; porque isto é o dever de todo homem.<cite>ECLESIASTES 12.13</cite></blockquote>
+  <div class="dois">
+    <div class="caixa"><div class="rot">Ética do mundo</div><p>"Faço o certo se me trouxer vantagem, se alguém estiver olhando, se o outro merecer."</p></div>
+    <div class="caixa"><div class="rot">Ética da sabedoria</div><p>"Faço o certo porque vivo diante de Deus, mesmo sem plateia, mesmo quando custa."</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="colunas">
+  <div class="num">Parte 3 · O convívio</div>
+  <h2>As sete colunas da casa</h2>
+  <blockquote>A Sabedoria edificou a sua casa, lavrou as suas sete colunas.<cite>PROVÉRBIOS 9.1</cite></blockquote>
+  <p>Uma casa de convívio de pé precisa de colunas. Estas sete saem direto de Provérbios e Eclesiastes. Toque em cada uma para abrir.</p>
+
+  <div class="colunas">
+    <details class="coluna" open>
+      <summary><span class="n">1</span><span><strong>A língua</strong><small>Palavra que constrói ou que derruba</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>A resposta branda desvia o furor, mas a palavra dura suscita a ira.<cite>PROVÉRBIOS 15.1</cite></blockquote>
+        <blockquote>A morte e a vida estão no poder da língua.<cite>PROVÉRBIOS 18.21</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> antes de responder, baixe o tom de propósito. Não repasse o que não falaria na frente da pessoa. Fofoca "separa os maiores amigos" (Pv 16.28).</p>
+        <p class="pergunta">Qual conversa minha esta semana teria terminado diferente com uma resposta branda?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">2</span><span><strong>O domínio próprio</strong><small>Governar o próprio espírito</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>Melhor é o longânimo do que o herói da guerra, e o que domina o seu espírito, do que o que toma uma cidade.<cite>PROVÉRBIOS 16.32</cite></blockquote>
+        <blockquote>Não te apresses em irar-te, porque a ira se abriga no íntimo dos tolos.<cite>ECLESIASTES 7.9</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> a vitória mais difícil não é sobre o outro, é sobre a própria reação. Dê um tempo antes de decidir com raiva; durma antes de mandar a mensagem.</p>
+        <p class="pergunta">O que costuma acender minha ira? Como posso me antecipar?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">3</span><span><strong>As companhias</strong><small>Você se torna quem anda ao seu lado</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>Quem anda com os sábios será sábio, mas o companheiro dos insensatos se tornará mau.<cite>PROVÉRBIOS 13.20</cite></blockquote>
+        <blockquote>Como o ferro com o ferro se afia, assim o homem afia o seu amigo.<cite>PROVÉRBIOS 27.17</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> amizade de verdade às vezes raspa, como ferro em ferro. Procure amigos que te corrijam, e seja esse amigo. "Leais são as feridas feitas pelo que ama" (Pv 27.6).</p>
+        <p class="pergunta">Quem me afia? E a quem eu tenho afiado, ou cegado?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">4</span><span><strong>A integridade</strong><small>O mesmo no escuro e na luz</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>Quem anda em integridade anda seguro, mas o que perverte os seus caminhos será conhecido.<cite>PROVÉRBIOS 10.9</cite></blockquote>
+        <blockquote>Balança enganosa é abominação para o Senhor, mas o peso justo é o seu prazer.<cite>PROVÉRBIOS 11.1</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> a "balança" hoje é o troco a mais, a hora não trabalhada, o atestado falso, o preço escondido. Pequenas fraudes fazem um coração dividido.</p>
+        <p class="pergunta">Onde a minha balança está um pouco torta?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">5</span><span><strong>O trabalho</strong><small>Fazer bem feito o que vem à mão</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>Vai ter com a formiga, ó preguiçoso; considera os seus caminhos e sê sábio.<cite>PROVÉRBIOS 6.6</cite></blockquote>
+        <blockquote>Tudo quanto te vier à mão para fazer, faze-o conforme as tuas forças.<cite>ECLESIASTES 9.10</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> o trabalho é parte do convívio: quem faz mal feito sobrecarrega o outro. Mas Eclesiastes também avisa contra o trabalho que devora a vida: "melhor é um punhado com descanso do que ambas as mãos cheias com trabalho e correr atrás do vento" (Ec 4.6).</p>
+        <p class="pergunta">Estou mais perto da preguiça ou da correria sem descanso?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">6</span><span><strong>A humildade</strong><small>A soberba vem antes da queda</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>A soberba precede a ruína, e a altivez do espírito, a queda.<cite>PROVÉRBIOS 16.18</cite></blockquote>
+        <blockquote>Seja outro o que te louve, e não a tua boca.<cite>PROVÉRBIOS 27.2</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> saber pedir perdão primeiro, aceitar correção sem se defender, celebrar o acerto do outro. Salomão caiu no auge, não no começo.</p>
+        <p class="pergunta">Que correção eu recebi e rejeitei por orgulho?</p>
+      </div>
+    </details>
+
+    <details class="coluna">
+      <summary><span class="n">7</span><span><strong>A generosidade</strong><small>Mão aberta para quem precisa</small></span><svg class="seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="corpo">
+        <blockquote>Não deixes de fazer bem a quem o merece, estando em tuas mãos o poder de fazê-lo.<cite>PROVÉRBIOS 3.27</cite></blockquote>
+        <blockquote>A alma generosa prosperará, e quem dá a beber será dessedentado.<cite>PROVÉRBIOS 11.25</cite></blockquote>
+        <p class="pratica"><b>Na prática:</b> "Quem se compadece do pobre ao Senhor empresta" (Pv 19.17). Generosidade é tempo, atenção, comida, perdão. E perdoar também é dar: "o que encobre a transgressão busca a amizade" (Pv 17.9).</p>
+        <p class="pergunta">Que bem está nas minhas mãos fazer esta semana, e estou adiando?</p>
+      </div>
+    </details>
+  </div>
+  <div class="nota">Não dá tempo de aprofundar as sete. Leia todas rapidamente e deixe o grupo escolher duas para discutir. Ou divida em duplas, uma coluna por dupla, 5 minutos, e cada dupla compartilha a "pergunta" em voz alta.</div>
+</section>
+
+<!-- 4 -->
+<section id="chama">
+  <div class="num">Parte 4 · O propósito</div>
+  <h2>Mantendo a chama acesa</h2>
+  <p class="prosa">O perigo de quem convive muito tempo "debaixo do sol" não é virar mau da noite para o dia. É esfriar. A rotina, as decepções com pessoas e o cansaço vão abafando o fogo. Salomão não perdeu a fé num único ato; ele foi deixando a brasa sem lenha.</p>
+
+  <div class="dois">
+    <div class="caixa"><div class="rot">A lâmpada</div><p>"O espírito do homem é a lâmpada do Senhor, que esquadrinha todo o mais íntimo do corpo." (Pv 20.27)</p></div>
+    <div class="caixa"><div class="rot">O fogo que não se apaga</div><p>"As suas brasas são brasas de fogo, labaredas do Senhor. As muitas águas não poderiam apagar o amor." (Ct 8.6-7)</p></div>
+  </div>
+
+  <h3>Quatro lenhas para o fogo</h3>
+  <p><b>1. Guardar o coração.</b> "Sobre tudo o que se deve guardar, guarda o coração, porque dele procedem as fontes da vida" (Pv 4.23). Vigie o que entra: conversas, telas, alianças.</p>
+  <p><b>2. Entregar os planos.</b> "Confia ao Senhor as tuas obras, e os teus desígnios serão estabelecidos" (Pv 16.3). "Muitos propósitos há no coração do homem, mas o desígnio do Senhor permanecerá" (Pv 19.21). Propósito não é o que eu invento; é o que eu recebo.</p>
+  <p><b>3. Não andar sozinho.</b> "Melhor é serem dois do que um... e o cordão de três dobras não se rebenta com facilidade" (Ec 4.9-12). Brasa separada da fogueira esfria. O convívio é o que mantém o fogo.</p>
+  <p><b>4. Lembrar do Criador cedo e sempre.</b> "Lembra-te do teu Criador nos dias da tua mocidade" (Ec 12.1). Deus "pôs a eternidade no coração do homem" (Ec 3.11): há uma saudade em nós que nada debaixo do sol preenche.</p>
+
+  <blockquote>A vereda dos justos é como a luz da aurora, que vai brilhando mais e mais até ser dia perfeito.<cite>PROVÉRBIOS 4.18</cite></blockquote>
+
+  <h3 style="margin-top:28px">A chama do grupo</h3>
+  <p>Marque os compromissos que você assume para esta semana. A chama cresce com cada um.</p>
+  <div class="chama-bloco">
+    <div>
+      <div class="chama" aria-hidden="true">
+        <svg viewBox="0 0 160 220">
+          <defs>
+            <radialGradient id="g-halo" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f2cf7e" stop-opacity=".45"/><stop offset="1" stop-color="#f2cf7e" stop-opacity="0"/></radialGradient>
+            <linearGradient id="g-fora" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0662f"/><stop offset=".6" stop-color="#d9a441"/><stop offset="1" stop-color="#f2cf7e"/></linearGradient>
+            <linearGradient id="g-dentro" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2cf7e"/><stop offset="1" stop-color="#fff6dc"/></linearGradient>
+          </defs>
+          <circle id="halo" cx="80" cy="140" r="80" fill="url(#g-halo)" opacity=".2"/>
+          <g class="fogo" id="fogo">
+            <path d="M80 30 C 112 72, 128 104, 124 140 C 120 176, 100 200, 80 200 C 60 200, 40 176, 36 140 C 32 108, 56 92, 64 64 C 70 84, 76 92, 84 96 C 86 72, 82 52, 80 30 Z" fill="url(#g-fora)"/>
+            <path d="M80 104 C 98 126, 104 146, 100 164 C 96 184, 88 194, 80 194 C 72 194, 62 184, 60 166 C 58 148, 70 132, 80 104 Z" fill="url(#g-dentro)"/>
+          </g>
+          <rect x="44" y="198" width="72" height="8" rx="4" fill="#3a3128"/>
+        </svg>
+      </div>
+      <div class="chama-legenda" id="chama-legenda">Brasa</div>
+    </div>
+    <div class="compromissos" id="compromissos">
+      <label><input type="checkbox"> <span>Responder com brandura numa conversa difícil <span class="ref">Pv 15.1</span></span></label>
+      <label><input type="checkbox"> <span>Não repassar nenhuma fofoca <span class="ref">Pv 16.28</span></span></label>
+      <label><input type="checkbox"> <span>Pedir perdão a alguém primeiro <span class="ref">Pv 16.18</span></span></label>
+      <label><input type="checkbox"> <span>Fazer um bem que está em minhas mãos <span class="ref">Pv 3.27</span></span></label>
+      <label><input type="checkbox"> <span>Ler um capítulo de Provérbios por dia <span class="ref">Pv 4.23</span></span></label>
+      <label><input type="checkbox"> <span>Procurar um irmão do grupo durante a semana <span class="ref">Ec 4.9-12</span></span></label>
+      <label><input type="checkbox"> <span>Entregar a Deus um plano que estou segurando <span class="ref">Pv 16.3</span></span></label>
+      <button class="zerar" type="button" id="zerar">Limpar marcações</button>
+    </div>
+  </div>
+  <div class="nota">Uma dica que funciona: Provérbios tem 31 capítulos, um por dia do mês. Hoje é dia 28? Leia Provérbios 28. Proponha isso como desafio do grupo.</div>
+</section>
+
+<!-- 5 -->
+<section id="jesus">
+  <div class="num">Parte 5 · Fechamento</div>
+  <h2>Onde está Jesus</h2>
+  <div class="jesus">
+    <p class="prosa">Salomão foi o rei mais sábio, e mesmo assim não conseguiu guardar o próprio coração. A sabedoria que ele ensinou apontava para alguém que viveria cada provérbio sem falhar.</p>
+    <blockquote>A rainha do Sul... veio dos confins da terra para ouvir a sabedoria de Salomão. E eis aqui está quem é maior do que Salomão.<cite>MATEUS 12.42</cite></blockquote>
+    <p>Paulo diz que Cristo é "o poder de Deus e a sabedoria de Deus" (1Co 1.24). Jesus respondeu com brandura, dominou o próprio espírito na cruz, andou com pecadores sem se perder, foi íntegro até o fim, trabalhou, se humilhou e deu a própria vida.</p>
+    <p style="margin:0">A ética de Provérbios, sozinha, mostra o tamanho da distância. Em Jesus ela vira caminho: Ele não só ensina a chama, Ele é o fogo que não se apaga e que acende o nosso.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="grupo">
+  <div class="num">Parte 6 · Para o grupo</div>
+  <h2>Conversa e oração</h2>
+  <ol class="perguntas">
+    <li>Salomão sabia o que era certo e mesmo assim se desviou. O que isso ensina sobre a diferença entre conhecer e praticar?</li>
+    <li>Das sete colunas, qual está mais rachada na sua casa, no seu trabalho, no nosso grupo?</li>
+    <li>Eclesiastes diz que muita coisa é "vapor". O que você tem segurado como se fosse rocha?</li>
+    <li>O que esfria a sua chama? E o que costuma reacendê-la?</li>
+    <li>"Cordão de três dobras": como podemos, como grupo, segurar uns aos outros esta semana?</li>
+  </ol>
+
+  <h3 style="margin-top:26px">Roteiro da aula (60 min)</h3>
+  <table class="roteiro">
+    <tr><td>0–8</td><td>Abertura: a pergunta "já soube o certo e não fiz?" e a vida debaixo do sol</td><td>Ec 1</td></tr>
+    <tr><td>8–15</td><td>Salomão, do pedido de sabedoria ao coração dividido</td><td>1Rs 3; 11</td></tr>
+    <tr><td>15–20</td><td>A raiz: temor do Senhor</td><td>Pv 1.7; Ec 12.13</td></tr>
+    <tr><td>20–38</td><td>As sete colunas, em duplas</td><td>Pv 9.1</td></tr>
+    <tr><td>38–48</td><td>A chama: quatro lenhas e os compromissos</td><td>Pv 4.23; Ec 4</td></tr>
+    <tr><td>48–53</td><td>Onde está Jesus</td><td>Mt 12.42</td></tr>
+    <tr><td>53–60</td><td>Perguntas, oração em trios</td><td>Ct 8.6-7</td></tr>
+  </table>
+
+  <h3 style="margin-top:26px">Oração final</h3>
+  <p class="prosa" style="font-style:italic">Senhor, como Salomão, pedimos um coração que entenda. Mas pedimos mais: guarda esse coração inteiro até o fim. Põe guarda na nossa boca, governa o nosso espírito, dá-nos amigos que nos afiem e mãos abertas para quem precisa. Que a nossa chama não seja apagada pelas muitas águas, e que o nosso caminho brilhe mais e mais até ser dia perfeito. Em nome de Jesus, maior do que Salomão. Amém.</p>
+</section>
+
+</main>
+
+<footer>
+  Bíblia em Movimento · Aula de ética nos livros de Salomão. Citações bíblicas em linguagem da tradição Almeida; confira na sua versão antes de projetar ou imprimir.
+</footer>
+
+<script src="../js/player.js"></script>
+<script>
+(() => {
+  const EP = { id: 'ESP-E01', arq: 'ESP-E01-Etica', titulo: 'Ética debaixo do sol', modulo: { num: 'ESP', nome: 'Aula especial' }, numero: 1, dur: 436,
+    sinopse: 'Como conviver bem aqui na terra sem deixar a chama do propósito apagar, com Provérbios, Eclesiastes e Cânticos.' };
+  document.getElementById('assistir').addEventListener('click', () => window.Player && Player.abrir(EP, { lista: [EP] }));
+})();
+(() => {
+  const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const lider = document.getElementById('modo-lider');
+  lider.checked = mem.get('etica-lider') === '1';
+  document.body.classList.toggle('modo-lider', lider.checked);
+  lider.addEventListener('change', () => {
+    document.body.classList.toggle('modo-lider', lider.checked);
+    mem.set('etica-lider', lider.checked ? '1' : '0');
+  });
+
+  const caixas = [...document.querySelectorAll('#compromissos input')];
+  const fogo = document.getElementById('fogo');
+  const halo = document.getElementById('halo');
+  const legenda = document.getElementById('chama-legenda');
+  const nomes = ['Brasa', 'Faísca', 'Pavio aceso', 'Chama', 'Chama firme', 'Fogueira', 'Labareda', 'Fogo que não se apaga'];
+  const salvo = JSON.parse(mem.get('etica-chama') || '[]');
+  caixas.forEach((c, i) => { c.checked = !!salvo[i]; c.addEventListener('change', atualizar); });
+
+  function atualizar() {
+    const n = caixas.filter(c => c.checked).length;
+    const t = n / caixas.length;
+    fogo.style.transform = `scale(${0.28 + t * 0.72})`;
+    fogo.style.opacity = 0.55 + t * 0.45;
+    halo.setAttribute('opacity', (0.15 + t * 0.85).toFixed(2));
+    legenda.textContent = nomes[n];
+    mem.set('etica-chama', JSON.stringify(caixas.map(c => c.checked)));
+  }
+  document.getElementById('zerar').addEventListener('click', () => { caixas.forEach(c => c.checked = false); atualizar(); });
+  atualizar();
+})();
+</script>
+</body>
+</html>
